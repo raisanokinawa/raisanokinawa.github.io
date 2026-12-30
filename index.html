@@ -90,7 +90,13 @@ section.month-group>h2 span{margin-left:.5rem;font-family:var(--sans);font-size:
 .grid{display:grid;gap:.75rem}
 @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}section.month-group{margin-top:1.5rem}}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
-  padding:1rem;box-shadow:0 1px 3px rgba(18,59,79,.08)}
+  padding:1rem;box-shadow:0 1px 3px rgba(18,59,79,.08);scroll-margin-top:.75rem}
+/* 旅伴分享連結點開時，目標活動卡高亮 */
+.card.shared-target{outline:3px solid var(--accent);outline-offset:2px;
+  box-shadow:0 4px 18px rgba(199,62,44,.25);animation:shared-pulse 1.6s ease-in-out 3}
+.card.shared-target:focus{outline:3px solid var(--accent)}
+@keyframes shared-pulse{0%,100%{outline-offset:2px}50%{outline-offset:6px}}
+@media (prefers-reduced-motion:reduce){.card.shared-target{animation:none}}
 .card.recommended{border:2px solid var(--sea)}
 .card.featured{padding:0;overflow:hidden;border:2px solid var(--accent);box-shadow:0 2px 8px rgba(18,59,79,.12)}
 @media(min-width:640px){.card.featured{grid-column:span 2}}
@@ -103,6 +109,7 @@ section.month-group>h2 span{margin-left:.5rem;font-family:var(--sans);font-size:
 .badge.region{border:1px solid var(--sea);color:var(--sea);font-weight:500}
 .badge.cat{background:var(--bg);color:var(--dim);font-weight:400}
 .badge.recommend{background:var(--sea);color:#fff;font-size:.875rem;font-weight:900;padding:.25rem .75rem}
+.badge.shared{background:var(--accent);color:var(--on-accent);font-size:.875rem;font-weight:900;padding:.25rem .75rem}
 .card-top{display:flex;gap:.75rem;margin-top:.625rem}
 .card-main{min-width:0;flex:1}
 .card h3{font-family:var(--serif);font-size:1.25rem;font-weight:900;line-height:1.35}
@@ -130,6 +137,8 @@ section.month-group>h2 span{margin-left:.5rem;font-family:var(--sans);font-size:
 .links{margin-top:.25rem;display:flex;flex-wrap:wrap;align-items:center;column-gap:1rem}
 .links a,.links button{display:inline-flex;align-items:center;min-height:36px;font-size:.875rem;font-weight:700;
   color:var(--sea);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;padding:0}
+.links .share-event{border:1px solid var(--sea);border-radius:999px;padding:.3rem .875rem;
+  text-decoration:none;min-height:40px;font-weight:900}
 
 /* Featured card */
 .feat-photo{position:relative}
@@ -178,7 +187,7 @@ footer p+p{margin-top:.5rem}
 .bottom-bar .pitch{display:none;flex:1;min-width:0;font-size:.875rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(min-width:1024px){.bottom-bar .pitch{display:block}}
 .bottom-bar .share{flex-shrink:0;border:1px solid var(--sea);color:var(--sea);border-radius:999px;
-  padding:0 1rem;min-height:44px;font-size:.9375rem;font-weight:900}
+  padding:0 .875rem;min-height:44px;font-size:.9375rem;font-weight:900;white-space:nowrap}
 .bottom-bar .line{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;background:var(--line);
   color:#fff;border-radius:999px;padding:0 .75rem;text-align:center;font-size:.9375rem;font-weight:900;line-height:1.3;text-decoration:none}
 @media(min-width:640px){.bottom-bar .line{flex:none;padding:0 1.5rem;font-size:1rem}}
@@ -219,6 +228,9 @@ footer p+p{margin-top:.5rem}
   text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .play{background:rgba(0,0,0,.7);color:#fff;border-radius:999px;padding:.125rem .5rem;font-size:.75rem;font-weight:700;
   display:inline-flex;align-items:center;gap:.25rem;text-decoration:none}
+.sheet .share-event{display:flex;align-items:center;justify-content:center;width:calc(100% - 2rem);
+  margin:1rem 1rem 0;min-height:48px;border:1.5px solid var(--sea);color:var(--sea);
+  border-radius:999px;font-size:1rem;font-weight:900}
 .sheet .tail{padding-bottom:1rem}
 </style>
 </head>
@@ -265,7 +277,7 @@ footer p+p{margin-top:.5rem}
     <p>你的日期剛好碰上哪個祭典？要怎麼排路線、哪天要提早訂車訂房，加 LINE 直接問我，比較快。去過活動拍了照片，也歡迎傳給我放上年曆。</p>
     <div class="actions">
       <a class="btn-line" href="https://lin.ee/oeGRpei" target="_blank" rel="noreferrer">傳日期給我，幫你看那幾天有什麼活動</a>
-      <button type="button" class="btn-share" data-share aria-label="傳給旅伴：分享這份活動年曆">傳給旅伴</button>
+      <button type="button" class="btn-share" data-share aria-label="分享這份活動年曆給旅伴">分享年曆給旅伴</button>
     </div>
   </section>
 
@@ -278,7 +290,7 @@ footer p+p{margin-top:.5rem}
 <div class="bottom-bar">
   <div class="inner">
     <p class="pitch">沖繩・石垣島行程與租車，問賴桑最快</p>
-    <button type="button" class="share" data-share aria-label="傳給旅伴：分享這份活動年曆">傳給旅伴</button>
+    <button type="button" class="share" data-share aria-label="分享這份活動年曆給旅伴">分享年曆給旅伴</button>
     <a class="line" href="https://lin.ee/oeGRpei" target="_blank" rel="noreferrer"
       aria-label="加沖繩賴桑 LINE：傳日期給我，幫你看那幾天有什麼活動">傳日期給我，幫你看那幾天有什麼活動</a>
   </div>
@@ -388,6 +400,8 @@ function linksHtml(e, withVideo){
     '資料來源（另開新頁）">查看資料來源 →</a>';
   h += '<button type="button" data-open="' + e.s + '">' +
     (e.ph.length ? '看照片' + (e.vd.length ? '與影片' : '') : '照片與影片') + '</button>';
+  h += '<button type="button" class="share-event" data-share-event="' + e.s +
+    '" aria-label="分享「' + esc(e.zh) + '」這個活動給旅伴">分享這個活動給旅伴</button>';
   return h + '</div>';
 }
 function photoBtnHtml(e, featured){
@@ -412,7 +426,7 @@ function photoBtnHtml(e, featured){
 }
 function cardHtml(e, featured){
   if (featured) {
-    return '<article class="card featured"><div class="feat-photo">' + photoBtnHtml(e, true) +
+    return '<article class="card featured" data-event="' + e.s + '"><div class="feat-photo">' + photoBtnHtml(e, true) +
       '<span class="feat-label">⭐ 這個月最值得看</span>' +
       (e.ph.length > 1 ? '<span class="count">' + e.ph.length + ' 張</span>' : '') +
       '</div><div class="feat-body">' + badgesHtml(e) +
@@ -420,7 +434,7 @@ function cardHtml(e, featured){
       '<p class="date">' + esc(e.dl) + '</p><p class="intro">' + esc(e.intro) + '</p>' +
       noteHtml(e) + metaHtml(e) + linksHtml(e, true) + '</div></article>';
   }
-  return '<article class="card' + (RECOMMENDED[e.s] ? ' recommended' : '') + '">' + badgesHtml(e) +
+  return '<article class="card' + (RECOMMENDED[e.s] ? ' recommended' : '') + '" data-event="' + e.s + '">' + badgesHtml(e) +
     '<div class="card-top"><div class="card-main"><h3>' + esc(e.zh) + '</h3>' +
     '<p class="ja">' + esc(e.ja) + '</p><p class="date">' + esc(e.dl) + '</p>' +
     '<p class="intro">' + esc(e.intro) + '</p></div>' +
@@ -533,26 +547,51 @@ document.getElementById("search").addEventListener("input", function(ev){
   state.kw = ev.target.value; render();
 });
 
-/* Share：文字裡一定要帶網址，不然旅伴只收到介紹文字 */
+/* Share：文字裡一定要帶網址，不然旅伴只收到介紹文字。
+   單一活動分享的網址帶 ?event=<slug>（加目前看的月份），
+   旅伴點開直接跳到該活動卡並高亮，不會回到第一頁。 */
+function eventShareUrl(e){
+  var url = PUBLIC_URL + "?event=" + encodeURIComponent(e.s);
+  if (state.month !== 0 && e.m.indexOf(state.month) !== -1) url += "&month=" + state.month;
+  return url;
+}
+function shortDate(e){
+  var d = e.dl.split(/[，；]/)[0];
+  if (d.indexOf("（") !== -1 && d.indexOf("）") === -1) d = d.split("（")[0];
+  if (d.length > 26 && d.indexOf("（") !== -1) d = d.split("（")[0];
+  if (d.length > 30) d = d.slice(0, 30) + "…";
+  return d;
+}
+function doShare(payload, btn){
+  var original = btn.textContent;
+  function copyFallback(){
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(payload.text).then(function(){
+      btn.textContent = "已複製，貼給旅伴吧";
+      setTimeout(function(){ btn.textContent = original; }, 2500);
+    }).catch(function(){});
+  }
+  if (navigator.share) {
+    navigator.share(payload).catch(function(err){
+      if (!err || err.name !== "AbortError") copyFallback();
+    });
+  } else {
+    copyFallback();
+  }
+}
 document.querySelectorAll("[data-share]").forEach(function(btn){
   btn.addEventListener("click", function(){
-    var payload = {title:"沖繩・石垣島活動年曆", text:SHARE_TEXT + "\n" + PUBLIC_URL, url:PUBLIC_URL};
-    function copyFallback(){
-      if (!navigator.clipboard) return;
-      navigator.clipboard.writeText(SHARE_TEXT + "\n" + PUBLIC_URL).then(function(){
-        document.querySelectorAll("[data-share]").forEach(function(b){b.textContent = "已複製，貼給旅伴吧";});
-        setTimeout(function(){
-          document.querySelectorAll("[data-share]").forEach(function(b){b.textContent = "傳給旅伴";});
-        }, 2500);
-      }).catch(function(){});
-    }
-    if (navigator.share) {
-      navigator.share(payload).catch(function(){ copyFallback(); });
-    } else {
-      copyFallback();
-    }
+    doShare({title:"沖繩・石垣島活動年曆",
+      text:SHARE_TEXT + "\n" + PUBLIC_URL, url:PUBLIC_URL}, btn);
   });
 });
+function shareEvent(slug, btn){
+  var e = bySlug(slug); if (!e) return;
+  var url = eventShareUrl(e);
+  var text = "沖繩這個活動你看看：" + e.zh +
+    "（" + shortDate(e) + "・" + e.loc + "）\n" + url;
+  doShare({title:e.zh + "｜沖繩・石垣島活動年曆", text:text, url:url}, btn);
+}
 
 /* Gallery */
 var modal = document.getElementById("modal");
@@ -618,16 +657,22 @@ function renderGallery(){
     }
     h += '</ul></section>';
   }
+  h += '<button type="button" class="share-event" data-share-event="' + e.s +
+    '" aria-label="分享「' + esc(e.zh) + '」這個活動給旅伴">分享這個活動給旅伴</button>';
   h += '<div class="tail"></div>';
   sheet.innerHTML = h;
   sheet.scrollTop = 0;
 }
 document.getElementById("list").addEventListener("click", function(ev){
+  var shareBtn = ev.target.closest("[data-share-event]");
+  if (shareBtn) { shareEvent(shareBtn.dataset.shareEvent, shareBtn); return; }
   var b = ev.target.closest("[data-open]");
   if (b) openGallery(b.dataset.open);
 });
 modal.addEventListener("click", function(ev){
   if (ev.target === modal) { closeGallery(); return; }
+  var shareBtn = ev.target.closest("[data-share-event]");
+  if (shareBtn) { shareEvent(shareBtn.dataset.shareEvent, shareBtn); return; }
   if (ev.target.closest("[data-close]")) { closeGallery(); return; }
   var nav = ev.target.closest("[data-nav]");
   if (nav && gallery.e) {
@@ -643,9 +688,56 @@ document.addEventListener("keydown", function(ev){
   if (ev.key === "Escape" && !modal.hidden) closeGallery();
 });
 
+/* 深連結：?event=<slug>（也接受 #event-<slug>）開啟時，
+   直接切到該活動的月份、捲到活動卡並高亮，不回到第一頁 */
+function sharedEventFromUrl(){
+  var slug = null, month = null;
+  try {
+    var params = new URLSearchParams(window.location.search);
+    slug = params.get("event");
+    month = params.get("month");
+  } catch (err) {}
+  if (!slug && (window.location.hash.indexOf("#event-") === 0 ||
+                window.location.hash.indexOf("#event=") === 0)) {
+    try { slug = decodeURIComponent(window.location.hash.slice(7)); } catch (err) {}
+  }
+  if (!slug) return null;
+  var e = bySlug(slug);
+  if (!e) return null;
+  return {e:e, month:Number(month)};
+}
+var shared = sharedEventFromUrl();
+if (shared) {
+  state.region = "all"; state.category = "all"; state.kw = "";
+  if (shared.month >= 1 && shared.month <= 12 &&
+      shared.e.m.indexOf(shared.month) !== -1) {
+    state.month = shared.month;
+  } else if (shared.e.m.length < 12) {
+    state.month = shared.e.m[0];
+  } /* 全年常態活動保留目前月份 */
+  document.title = shared.e.zh + "｜沖繩・石垣島活動年曆 2027";
+}
 buildControls();
 syncControls();
 render();
+if (shared) {
+  var targetCard = document.querySelector('[data-event="' + shared.e.s + '"]');
+  if (targetCard) {
+    targetCard.classList.add("shared-target");
+    targetCard.setAttribute("tabindex", "-1");
+    var badges = targetCard.querySelector(".badges");
+    if (badges) {
+      var tag = document.createElement("span");
+      tag.className = "badge shared";
+      tag.textContent = "分享給你的活動";
+      badges.insertBefore(tag, badges.firstChild);
+    }
+    requestAnimationFrame(function(){
+      targetCard.scrollIntoView({block:"start", behavior:"auto"});
+      targetCard.focus({preventScroll:true});
+    });
+  }
+}
 </script>
 </body>
 </html>
